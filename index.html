@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Biru Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark-blue">
+
+    <header class="header">
+        <h1>Kalkulator Biru Pro</h1>
+        <p>Kalkulator responsif & canggih dengan kustomisasi tema, riwayat perhitungan, dan fungsi matematika.</p>
+    </header>
+
+    <main class="main-content">
+        <!-- Panel Utama Kalkulator -->
+        <section class="calculator-wrapper">
+            
+            <!-- Pengatur Tema & Riwayat -->
+            <div class="calculator-controls">
+                <div class="theme-selector" aria-label="Pilih Tema Warna">
+                    <button type="button" class="theme-dot active" data-theme="dark-blue" title="Dark Blue" aria-label="Tema Biru Tua"></button>
+                    <button type="button" class="theme-dot" data-theme="light-blue" title="Light Blue" aria-label="Tema Biru Muda"></button>
+                    <button type="button" class="theme-dot" data-theme="neon-blue" title="Neon Blue" aria-label="Tema Biru Neon"></button>
+                </div>
+                <button type="button" class="control-btn" id="history-toggle" aria-label="Buka Riwayat Perhitungan" title="Riwayat">
+                    <span class="icon">📜</span>
+                </button>
+            </div>
+
+            <article class="calculator" aria-label="Aplikasi Kalkulator">
+                <!-- Layar Kalkulator -->
+                <div class="calculator-screen">
+                    <div class="expression" id="expression" aria-live="polite"></div>
+                    <div class="result" id="result" aria-live="polite">0</div>
+                </div>
+
+                <!-- Tombol-tombol Kalkulator -->
+                <div class="calculator-keys">
+                    <!-- Baris Fungsi Lanjutan (Premium) -->
+                    <button type="button" class="key advanced-key" data-action="square" id="key-square">x²</button>
+                    <button type="button" class="key advanced-key" data-action="sqrt" id="key-sqrt">√</button>
+                    <button type="button" class="key advanced-key" data-action="negate" id="key-negate">±</button>
+                    <button type="button" class="key operator-key" data-action="operator" data-val="%" id="key-mod">%</button>
+
+                    <!-- Baris Fungsi Utama & Operator -->
+                    <button type="button" class="key action-key" data-action="clear" id="key-clear">AC</button>
+                    <button type="button" class="key action-key" data-action="delete" id="key-delete">DEL</button>
+                    <button type="button" class="key operator-key" data-action="operator" data-val="/" id="key-divide">÷</button>
+                    <button type="button" class="key operator-key" data-action="operator" data-val="*" id="key-multiply">×</button>
+
+                    <!-- Baris Angka & Operator -->
+                    <button type="button" class="key number-key" data-val="7" id="key-7">7</button>
+                    <button type="button" class="key number-key" data-val="8" id="key-8">8</button>
+                    <button type="button" class="key number-key" data-val="9" id="key-9">9</button>
+                    <button type="button" class="key operator-key" data-action="operator" data-val="-" id="key-subtract">-</button>
+
+                    <button type="button" class="key number-key" data-val="4" id="key-4">4</button>
+                    <button type="button" class="key number-key" data-val="5" id="key-5">5</button>
+                    <button type="button" class="key number-key" data-val="6" id="key-6">6</button>
+                    <button type="button" class="key operator-key" data-action="operator" data-val="+" id="key-add">+</button>
+
+                    <button type="button" class="key number-key" data-val="1" id="key-1">1</button>
+                    <button type="button" class="key number-key" data-val="2" id="key-2">2</button>
+                    <button type="button" class="key number-key" data-val="3" id="key-3">3</button>
+                    <button type="button" class="key equals-key" data-action="calculate" id="key-equals">=</button>
+
+                    <button type="button" class="key number-key double-width" data-val="0" id="key-0">0</button>
+                    <button type="button" class="key number-key" data-val="." id="key-decimal">.</button>
+                </div>
+            </article>
+
+            <!-- Panel Riwayat Perhitungan (Samping/Bawah) -->
+            <section class="history-panel" id="history-panel" aria-label="Riwayat Perhitungan">
+                <div class="history-header">
+                    <h2>Riwayat</h2>
+                    <button type="button" class="clear-history-btn" id="clear-history" title="Hapus Semua Riwayat">Bersihkan</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <p class="no-history">Belum ada riwayat perhitungan.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Dibuat untuk belajar HTML & CSS | <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">Dideploy ke GitHub Pages</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
